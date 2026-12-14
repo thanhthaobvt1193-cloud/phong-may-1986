@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phòng máy 1986</title>
+<meta name="claude:search" content="Trang học code và IT cơ bản bằng tiếng Việt theo phong cách máy tính cổ thập niên 80. Người học gõ lệnh vào màn hình chữ xanh hoặc bấm vào đĩa mềm để mở bài Python, HTML, Git, mạng máy tính, dữ liệu và AI. Có bảng lệnh Git sao chép được và từ điển IT. Giống một phòng máy tính trường học retro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Space+Grotesk:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e8dfc8,#1c1914);--ink:light-dark(#2b241b,#efe6d0);--mute:light-dark(#6b5f4c,#b9ac92);--case:light-dark(#d8ccae,#3a342a);--case2:light-dark(#c4b693,#2b261e);--card:light-dark(#f3ecda,#26221b);--scr:#0f1a10;--ph:#8dff9e;--r:#d94f30;--o:#f08a24;--y:#f2c230;--t:#2f9c8f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.stripes{height:14px;background:linear-gradient(var(--r) 0 25%,var(--o) 0 50%,var(--y) 0 75%,var(--t) 0)}
+nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.logo{font:700 22px "Space Grotesk",sans-serif;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:5px;background:linear-gradient(var(--r) 0 25%,var(--o) 0 50%,var(--y) 0 75%,var(--t) 0)}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{padding:10px 12px;color:var(--ink);text-decoration:none;font-weight:600;border-radius:6px}
+.links a:hover{background:var(--case)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lead{font-size:18px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.pc{background:linear-gradient(160deg,var(--case),var(--case2));border-radius:18px 18px 10px 10px;padding:22px 22px 16px;box-shadow:0 18px 0 -6px rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35)}
+.bezel{background:#2a261f;border-radius:14px;padding:16px;box-shadow:inset 0 0 0 3px #4a4234}
+.screen{position:relative;background:radial-gradient(ellipse at 50% 40%,#16281a,var(--scr) 75%);border-radius:24px/18px;height:clamp(300px,38vw,400px);padding:18px 20px;color:var(--ph);font:21px/1.2 VT323,Consolas,monospace;text-shadow:0 0 6px rgba(141,255,158,.55);overflow:hidden;display:flex;flex-direction:column}
+.screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.22) 2px 3px);pointer-events:none;border-radius:inherit}
+#out{flex:1;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-width:thin}
+#out .y{color:var(--y);text-shadow:0 0 6px rgba(242,194,48,.5)}
+form.cmd{display:flex;gap:8px;align-items:center;margin-top:8px}
+form.cmd input{flex:1;background:transparent;border:0;color:var(--ph);font:inherit;font-size:21px;text-shadow:inherit;caret-color:var(--ph);min-height:36px}
+form.cmd input:focus-visible{outline:1px dashed var(--ph)}
+.base{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.brand{font:700 14px "Space Grotesk",sans-serif;color:var(--mute);display:flex;align-items:center;gap:8px}
+.brand i{width:40px;height:8px;background:linear-gradient(90deg,var(--r) 0 25%,var(--o) 0 50%,var(--y) 0 75%,var(--t) 0)}
+.led{width:12px;height:12px;border-radius:50%;background:#58e06f;box-shadow:0 0 8px #58e06f}
+.slot{height:10px;width:120px;border-radius:4px;background:#2a261f}
+.hint{font-size:14px;color:var(--mute);margin-top:12px}
+.disks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.disk{position:relative;aspect-ratio:1;border:0;border-radius:6px 16px 6px 6px;background:var(--c);color:#1d1912;cursor:pointer;padding:0;box-shadow:0 6px 0 rgba(0,0,0,.2);transition:transform .15s;font:inherit;text-align:left}
+.disk:hover{transform:translateY(-4px) rotate(-1.5deg)}
+.disk .sh{position:absolute;top:0;left:22%;width:52%;height:30%;background:#9aa0a6;border-radius:0 0 4px 4px}
+.disk .sh::after{content:"";position:absolute;right:16%;top:12%;width:20%;height:66%;background:#2b2b2b;border-radius:2px}
+.disk .lb{position:absolute;left:10%;right:10%;bottom:8%;height:50%;background:#fbf7ec;border-radius:3px;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;background-image:repeating-linear-gradient(transparent 0 19px,#cfd8e6 19px 20px)}
+.disk b{font:700 17px/1.1 "Space Grotesk",sans-serif}
+.disk small{font-size:13px;color:#5a4f3e}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.git{display:grid;gap:10px}
+.gl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--card);border-radius:10px;padding:12px 14px}
+.gl code{font:20px VT323,Consolas,monospace;color:var(--t);overflow-wrap:anywhere}
+.gl p{grid-column:1/-1;margin:0;font-size:15px;color:var(--mute)}
+.copy{min-height:36px;padding:0 12px;border-radius:6px;border:1.5px solid var(--mute);background:transparent;color:var(--ink);font:600 13px "IBM Plex Sans",sans-serif;cursor:pointer}
+dl.dict{display:grid;grid-template-columns:150px minmax(0,1fr);margin:0;border-top:2px solid var(--ink)}
+dl.dict dt,dl.dict dd{padding:10px 0;border-bottom:1px solid var(--case2);margin:0}
+dl.dict dt{font:700 16px "Space Grotesk",sans-serif}
+dl.dict dd{font-size:15px}
+.dark{background:#2b241b;color:#efe6d0}
+.dark p{color:#cfc3a8}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin-top:16px}
+.path div{border-top:8px solid var(--c);padding:14px 16px 0 0}
+.path b{display:block;font:700 30px "Space Grotesk",sans-serif;color:var(--c)}
+footer{font-size:14px;color:var(--mute)}
+footer p{max-width:none;margin:0}
+@media(max-width:860px){.hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){dl.dict{grid-template-columns:minmax(0,1fr)}dl.dict dt{border-bottom:0;padding-bottom:0}.screen{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stripes"></div>
+<header class="band" style="padding-block:14px">
+ <nav class="wrap"><div class="logo"><i></i>Phòng máy 1986</div>
+ <div class="links"><a href="#bai-hoc">Bài học</a><a href="#git">Lệnh Git</a><a href="#tu-dien">Từ điển IT</a><a href="#lo-trinh">Lộ trình</a></div></nav>
+</header>
+
+<section class="band hero" style="padding-top:8px">
+ <div class="wrap">
+  <div>
+   <h1>Học code và IT như ngồi trước chiếc máy tính đầu tiên</h1>
+   <p class="lead">Gõ lệnh vào màn hình, hoặc bấm một chiếc đĩa mềm bên dưới để mở bài. Mỗi bài ngắn, có ví dụ thật cho công việc văn phòng.</p>
+   <div class="btns"><a class="btn" href="#bai-hoc">Chọn đĩa bài học</a><a class="btn alt" href="#git">Bảng lệnh Git</a></div>
+   <p class="hint">Thử gõ: <b>help</b>, <b>python</b>, <b>git</b>, <b>mang</b></p>
+  </div>
+  <div class="pc">
+   <div class="bezel">
+    <div class="screen">
+     <div id="out" aria-live="polite"></div>
+     <form class="cmd" id="cmd"><span aria-hidden="true">C:\&gt;</span><input id="cin" autocomplete="off" spellcheck="false" aria-label="Gõ lệnh" placeholder="gõ help rồi Enter"></form>
+    </div>
+   </div>
+   <div class="base"><div class="brand"><i></i>PM-86</div><div class="slot"></div><div class="led" title="Nguồn"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="bai-hoc" style="background:var(--card)">
+ <div class="wrap">
+  <h2>Bảy đĩa mềm, bảy nền tảng</h2>
+  <p>Bấm vào đĩa để “nạp” bài lên màn hình. Học theo thứ tự từ trái sang phải nếu bạn bắt đầu từ con số không.</p>
+  <div class="disks" id="disks"></div>
+ </div>
+</section>
+
+<section class="band" id="git">
+ <div class="wrap cols">
+  <div>
+   <h2>Mười lệnh Git dùng hằng ngày</h2>
+   <p>Git là “cỗ máy thời gian” cho code: mỗi lần lưu (commit) là một mốc có thể quay lại. GitHub là nơi cất các mốc đó trên mạng để làm việc nhóm và chia sẻ.</p>
+   <p>Thứ tự quen tay mỗi ngày: <b>sửa file → git add → git commit → git push</b>.</p>
+  </div>
+  <div class="git" id="gitlist"></div>
+ </div>
+</section>
+
+<section class="band" id="tu-dien" style="background:var(--card)">
+ <div class="wrap cols">
+  <div>
+   <h2>Từ điển IT cho người làm văn phòng</h2>
+   <p>Những từ bạn sẽ gặp mỗi ngày khi làm việc với kỹ thuật viên, phần mềm và AI. Hiểu chúng là đã nói chuyện được với dân IT.</p>
+  </div>
+  <dl class="dict" id="dict"></dl>
+ </div>
+</section>
+
+<section class="band dark" id="lo-trinh">
+ <div class="wrap">
+  <h2>Bốn tuần, bốn sọc màu</h2>
+  <p>Mỗi sọc trên chiếc máy là một tuần trong lộ trình 30 ngày.</p>
+  <div class="path">
+   <div style="--c:var(--r)"><b>Tuần 1</b>Nền tảng Python: biến, vòng lặp, hàm, Excel</div>
+   <div style="--c:var(--o)"><b>Tuần 2</b>Tự động hóa tổ chức nhân sự: báo cáo, email nhắc việc</div>
+   <div style="--c:var(--y)"><b>Tuần 3</b>Phim ngắn AI: kịch bản, hình, video, dựng bằng code</div>
+   <div style="--c:var(--t)"><b>Tuần 4</b>Kênh bán hàng: trang web, nội dung AI, đơn hàng</div>
+  </div>
+ </div>
+</section>
+<div class="stripes"></div>
+<footer class="band" style="padding-block:20px"><div class="wrap"><p>Phòng máy 1986 · trang học tập cá nhân, viết bằng HTML, CSS và JavaScript thuần, lưu trên GitHub.</p></div></footer>
+
+<script>
+{
+const L={
+ help:["CÁC LỆNH CÓ SẴN:","  python   Bài 1: Python cho người mới","  html     Bài 2: Trang web đầu tiên","  js       Bài 3: JavaScript làm trang web cử động","  git      Bài 4: Git và GitHub","  mang     Bài 5: Mạng máy tính cơ bản","  excel    Bài 6: Dữ liệu và Excel tự động","  ai       Bài 7: Làm việc cùng AI","  cls      Xóa màn hình"],
+ python:["BÀI 1 · PYTHON","Python là ngôn ngữ dễ đọc nhất cho người mới.","","  ten = \"Lan\"","  so_nam = 2026 - 2015","  print(ten, \"có\", so_nam, \"năm công tác\")","","→ Lan có 11 năm công tác","Thử ngay trên colab.research.google.com"],
+ html:["BÀI 2 · HTML","HTML là bộ khung của mọi trang web.","","  <h1>Phòng Tổ chức</h1>","  <p>Lịch họp tuần này</p>","  <button>Đăng ký</button>","","Lưu thành index.html, mở bằng trình duyệt là chạy."],
+ js:["BÀI 3 · JAVASCRIPT","JavaScript làm trang web phản hồi khi bấm.","","  nut.onclick = () => alert(\"Đã đăng ký!\")","","Màn hình bạn đang gõ chính là JavaScript."],
+ git:["BÀI 4 · GIT","  git init        bắt đầu theo dõi thư mục","  git add .       chọn file để lưu","  git commit -m \"Ngày 1\"   lưu một mốc","  git push        đẩy lên GitHub","Xem bảng 10 lệnh ở phần bên dưới."],
+ mang:["BÀI 5 · MẠNG MÁY TÍNH","IP       địa chỉ của máy trong mạng","DNS      danh bạ đổi tên miền thành IP","Wi-Fi/LAN  đường kết nối không dây/có dây","Thử gõ trong PowerShell: ipconfig"],
+ excel:["BÀI 6 · DỮ LIỆU","Bảng tính = hàng (bản ghi) × cột (trường).","Python + pandas đọc Excel, lọc, tổng hợp,","xuất báo cáo trong vài giây thay vì cả buổi."],
+ ai:["BÀI 7 · LÀM VIỆC CÙNG AI","1. Nói rõ vai trò: tôi là người mới học","2. Mô tả dữ liệu: tên cột, ví dụ giả","3. Yêu cầu giải thích từng dòng","KHÔNG dán dữ liệu cá nhân thật."]
+};
+const out=document.getElementById("out"),cin=document.getElementById("cin");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let busy=0;
+function show(lines,cls){
+ const q=[...lines];
+ const step=()=>{if(!q.length){busy=0;return}const d=document.createElement("div");if(cls)d.className=cls;d.textContent=q.shift()||" ";out.appendChild(d);out.scrollTop=out.scrollHeight;setTimeout(step,still?0:45)};
+ busy=1;step();
+}
+function run(c){
+ c=c.trim().toLowerCase();
+ const e=document.createElement("div");e.className="y";e.textContent="C:\\> "+c;out.appendChild(e);
+ if(c==="cls"||c==="clear"){out.innerHTML="";return}
+ show(L[c]||["Không có lệnh \""+c+"\". Gõ help để xem danh sách."]);
+}
+document.getElementById("cmd").addEventListener("submit",e=>{e.preventDefault();if(cin.value.trim())run(cin.value);cin.value=""});
+show(["PM-86 BIOS v1.0  ·  Bộ nhớ 640K OK","Chào mừng đến Phòng máy 1986.","Gõ help rồi bấm Enter để bắt đầu."]);
+
+const D=[["python","Python","Bài 1 · ngôn ngữ đầu tiên","var(--r)"],["html","HTML & CSS","Bài 2 · trang web","var(--o)"],["js","JavaScript","Bài 3 · tương tác","var(--y)"],["git","Git & GitHub","Bài 4 · lưu và chia sẻ","var(--t)"],["mang","Mạng máy tính","Bài 5 · IP, DNS, Wi-Fi","#8fb8de"],["excel","Dữ liệu","Bài 6 · Excel tự động","#b7d36b"],["ai","Làm việc cùng AI","Bài 7 · hỏi đúng cách","#e6a4b4"]];
+const dk=document.getElementById("disks");
+dk.innerHTML=D.map(d=>`<button class="disk" style="--c:${d[3]}" data-k="${d[0]}"><span class="sh"></span><span class="lb"><b>${d[1]}</b><small>${d[2]}</small></span></button>`).join("");
+dk.addEventListener("click",e=>{const b=e.target.closest(".disk");if(!b)return;run(b.dataset.k);document.querySelector(".pc").scrollIntoView({behavior:still?"auto":"smooth",block:"center"})});
+
+const G=[["git config --global user.name \"Ten Cua Ban\"","Khai báo tên một lần duy nhất trên máy."],["git init","Bắt đầu theo dõi thư mục hiện tại."],["git status","Xem file nào đã thay đổi."],["git add .","Chọn tất cả thay đổi để lưu."],["git commit -m \"Ngay 1: bai dau tien\"","Lưu một mốc kèm lời ghi chú."],["git log --oneline","Xem lịch sử các mốc đã lưu."],["gh repo create ten-kho --private --source . --push","Tạo kho riêng tư trên GitHub và đẩy code lên."],["git push","Đẩy các mốc mới lên GitHub."],["git pull","Kéo thay đổi mới nhất từ GitHub về máy."],["git clone https://github.com/ten/kho.git","Tải một kho về máy để học hoặc làm tiếp."]];
+document.getElementById("gitlist").innerHTML=G.map(g=>`<div class="gl"><code></code><button class="copy">Sao chép</button><p>${g[1]}</p></div>`).join("");
+document.querySelectorAll(".gl code").forEach((c,i)=>c.textContent=G[i][0]);
+
+const T=[["Phần cứng","Những gì cầm nắm được: máy tính, màn hình, ổ cứng, máy in."],["Phần mềm","Chương trình chạy trên máy: Word, Excel, trình duyệt, ứng dụng nhân sự."],["Hệ điều hành","Phần mềm nền quản lý cả máy: Windows, macOS, Android."],["Đám mây (cloud)","Lưu và chạy dữ liệu trên máy chủ ở xa: Google Drive, OneDrive."],["Máy chủ (server)","Máy tính luôn bật để phục vụ trang web, email, phần mềm dùng chung."],["Cơ sở dữ liệu","Kho dữ liệu có cấu trúc, như một Excel khổng lồ nhiều người dùng cùng lúc."],["API","Cổng để phần mềm nói chuyện với nhau, ví dụ code của bạn gọi AI."],["Sao lưu (backup)","Bản sao dữ liệu ở nơi khác, theo quy tắc 3 bản – 2 nơi lưu – 1 bản ngoài cơ quan."],["Xác thực 2 lớp","Đăng nhập cần thêm mã điện thoại; nên bật cho email và GitHub."],["Lừa đảo (phishing)","Email, tin nhắn giả mạo dụ bấm link hoặc nhập mật khẩu."]];
+document.getElementById("dict").innerHTML=T.map(t=>`<dt>${t[0]}</dt><dd>${t[1]}</dd>`).join("");
+
+document.addEventListener("click",async e=>{const b=e.target.closest(".copy");if(!b)return;const t=b.parentElement.querySelector("code").textContent;try{await navigator.clipboard.writeText(t);b.textContent="Đã chép"}catch(err){b.textContent="Bôi đen để chép"}setTimeout(()=>b.textContent="Sao chép",1600)});
+}
+</script>
+</body>
+</html>
